@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.16)
 project(luau_test LANGUAGES CXX)
 find_package(Luau CONFIG REQUIRED)
-foreach(_c Common Ast Compiler Config Analysis EqSat CodeGen VM Require)
+foreach(_c Common Ast Bytecode Inliner Compiler Config Analysis CodeGen VM Require)
   if(NOT TARGET Luau::${_c})
     message(FATAL_ERROR "Luau::${_c} missing")
   endif()
