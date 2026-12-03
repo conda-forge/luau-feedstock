@@ -3,7 +3,7 @@
 schema_version: 1
 
 context:
-  version: "0.700"
+  version: "0.748"
 
 package:
   name: luau
@@ -11,7 +11,7 @@ package:
 
 source:
   url: https://github.com/luau-lang/luau/archive/refs/tags/${{ version }}.tar.gz
-  sha256: e0dffe07a4b27c568b9688916e1d97ba7204b7a4d487d0a03648c99b88fc8df8
+  sha256: 810b13d1480a7a2efa66fe356d7e551d2ba3548823a69a4df5a6597f2beb35e5
 
 build:
   number: 0
@@ -56,20 +56,22 @@ tests:
           then:
             - Library/lib/Luau.Common.lib
             - Library/lib/Luau.Ast.lib
+            - Library/lib/Luau.Bytecode.lib
+            - Library/lib/Luau.Inliner.lib
             - Library/lib/Luau.Compiler.lib
             - Library/lib/Luau.Config.lib
             - Library/lib/Luau.Analysis.lib
-            - Library/lib/Luau.EqSat.lib
             - Library/lib/Luau.CodeGen.lib
             - Library/lib/Luau.VM.lib
             - Library/lib/Luau.Require.lib
           else:
             - lib/libLuau.Common.a
             - lib/libLuau.Ast.a
+            - lib/libLuau.Bytecode.a
+            - lib/libLuau.Inliner.a
             - lib/libLuau.Compiler.a
             - lib/libLuau.Config.a
             - lib/libLuau.Analysis.a
-            - lib/libLuau.EqSat.a
             - lib/libLuau.CodeGen.a
             - lib/libLuau.VM.a
             - lib/libLuau.Require.a

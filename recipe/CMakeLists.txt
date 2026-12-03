@@ -4,7 +4,8 @@
 # no install() rules and no exported CMake package. This wrapper adds the
 # upstream project as a subdirectory and installs:
 #   - the static libraries as Luau::<Component> imported targets
-#     (Common, Ast, Compiler, Config, Analysis, EqSat, CodeGen, VM, Require)
+#     (Common, Ast, Bytecode, Inliner, Compiler, Config, Analysis, CodeGen, VM,
+#     Require)
 #     through a regular install(EXPORT), so the link graph is upstream's own;
 #   - the headers into include/luau (NOT include/, because VM ships lua.h,
 #     lualib.h and luaconf.h, which would clobber the `lua` package);
@@ -20,11 +21,11 @@ add_subdirectory("${LUAU_SOURCE_DIR}" luau)
 include(GNUInstallDirs)
 include(CMakePackageConfigHelpers)
 
-# Upstream adds/removes libraries between releases (EqSat dropped in 0.702,
+# Upstream adds/removes libraries between releases (EqSat dropped in 0.748,
 # Bytecode added in 0.718, Inliner in 0.727): install whichever exist.
 set(_components)
 set(_targets)
-foreach(_c Common Ast Bytecode Inliner Compiler Config Analysis EqSat CodeGen VM Require)
+foreach(_c Common Ast Bytecode Inliner Compiler Config Analysis CodeGen VM Require)
   if(NOT TARGET Luau.${_c})
     continue()
   endif()
